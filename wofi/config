@@ -1,0 +1,18 @@
+# ~/.config/wofi/config
+mode=drun
+width=560
+height=460
+location=center
+prompt=Поиск приложений…
+allow_images=true
+image_size=28
+allow_markup=true
+no_actions=true
+insensitive=true
+hide_scroll=true
+filter_rate=100
+term=foot
+halign=fill
+content_halign=fill
+orientation=vertical
+columns=1

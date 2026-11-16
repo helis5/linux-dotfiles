@@ -1,0 +1,211 @@
+# ~/.config/sway/config
+# Документация: man 5 sway
+
+### ── Переменные ──────────────────────────────────────────────
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+
+set $term foot
+set $menu wofi --show drun
+set $browser xdg-open https://
+set $lock swaylock -f -c 1c211d
+
+font pango:JetBrainsMono Nerd Font 10
+
+### ── Внешний вид: зазоры, рамки, цвета ───────────────────────
+# Маленькие зазоры между окнами (inner) и от краёв экрана (outer)
+gaps inner 0
+gaps outer 0
+# on = убирать зазоры, если на воркспейсе одно окно (у тебя выключено)
+smart_gaps off
+
+# Толщина рамки: хочешь незаметнее — поставь 1
+default_border pixel 1
+default_floating_border pixel 1
+hide_edge_borders none
+# Можно ещё скруглить углы (sway >= 1.11 / swayfx): corner_radius 6
+
+# Палитра Linux Mint (зелёная)
+#                       border    bg        text      indicator child_border
+client.focused          #4f6b3c   #1c211d   #d8e2d6   #4f6b3c   #4f6b3c
+client.focused_inactive #2a312b   #1c211d   #9aa89a   #2a312b   #2a312b
+client.unfocused        #232923   #1c211d   #6b786b   #232923   #232923
+client.urgent           #e07a7a   #1c211d   #e07a7a   #e07a7a   #e07a7a
+client.placeholder      #2a312b   #1c211d   #d8e2d6   #2a312b   #2a312b
+client.background       #1c211d
+
+### ── Обои и мониторы ─────────────────────────────────────────
+# Если картинки нет, будет сплошной цвет
+#output * bg #1c211d solid_color
+output * bg /usr/share/backgrounds/linuxmint-wallpapers/mfakurian_black.jpg fill
+#
+# Узнать имена мониторов:  swaymsg -t get_outputs
+# output eDP-1 resolution 1920x1080 position 0,0 scale 1
+# output HDMI-A-1 resolution 1920x1080 position 1920,0
+
+### ── Автозапуск ──────────────────────────────────────────────
+exec nm-applet --indicator
+exec mako
+# exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+
+# Блокировка через 5 мин, выключение экрана через 10, блокировка перед сном
+exec swayidle -w \
+    timeout 300 '$lock' \
+    timeout 600 'swaymsg "output * power off"' \
+        resume 'swaymsg "output * power on"' \
+    before-sleep '$lock'
+
+### ── Ввод ────────────────────────────────────────────────────
+input type:keyboard {
+    xkb_layout "us,ru"
+    xkb_options "grp:alt_shift_toggle"
+    xkb_numlock enabled
+    repeat_delay 300
+    repeat_rate 40
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+    middle_emulation enabled
+}
+
+# Фокус не следует за мышкой, пока не кликнешь (поставь yes, если хочешь иначе)
+focus_follows_mouse no
+
+### ── Горячие клавиши: основное ───────────────────────────────
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Escape exec $lock
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Выйти из sway?' \
+    -B 'Да, выйти' 'swaymsg exit'
+
+# Перетаскивание плавающих окон: Mod + левая кнопка, ресайз: Mod + правая
+floating_modifier $mod normal
+
+### ── Фокус и перемещение окон ────────────────────────────────
+bindsym $mod+$left  focus left
+bindsym $mod+$down  focus down
+bindsym $mod+$up    focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left   focus left
+bindsym $mod+Down   focus down
+bindsym $mod+Up     focus up
+bindsym $mod+Right  focus right
+
+bindsym $mod+Shift+$left  move left
+bindsym $mod+Shift+$down  move down
+bindsym $mod+Shift+$up    move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left   move left
+bindsym $mod+Shift+Down   move down
+bindsym $mod+Shift+Up     move up
+bindsym $mod+Shift+Right  move right
+
+### ── Воркспейсы ──────────────────────────────────────────────
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Предыдущий/следующий воркспейс и возврат на прошлый
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+bracketleft  workspace prev
+bindsym $mod+bracketright workspace next
+workspace_auto_back_and_forth yes
+
+### ── Раскладка окон ──────────────────────────────────────────
+bindsym $mod+b splith
+bindsym $mod+v splitv
+
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# Скретчпад (спрятать окно / показать)
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+### ── Режим изменения размера ─────────────────────────────────
+mode "resize" {
+    bindsym $left  resize shrink width 40px
+    bindsym $down  resize grow height 40px
+    bindsym $up    resize shrink height 40px
+    bindsym $right resize grow width 40px
+
+    bindsym Left  resize shrink width 40px
+    bindsym Down  resize grow height 40px
+    bindsym Up    resize shrink height 40px
+    bindsym Right resize grow width 40px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+### ── Мультимедиа, яркость, скриншоты ─────────────────────────
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ || pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- || pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioMute        exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle || pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym --locked XF86AudioMicMute     exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# Print — область в буфер, Shift+Print — весь экран в файл
+bindsym Print       exec grim -g "$(slurp)" - | wl-copy
+bindsym Shift+Print exec grim ~/Pictures/screenshot-$(date +%F_%H-%M-%S).png
+
+### ── Правила для окон ────────────────────────────────────────
+for_window [app_id="pavucontrol"]            floating enable
+for_window [app_id="nm-connection-editor"]   floating enable
+for_window [app_id="blueman-manager"]        floating enable
+for_window [app_id="org.gnome.Calculator"]   floating enable
+for_window [window_role="pop-up"]            floating enable
+for_window [window_role="dialog"]            floating enable
+for_window [title="Picture-in-Picture"]      floating enable, sticky enable
+
+# Привязка приложений к воркспейсам (раскомментируй при желании)
+# assign [app_id="firefox"] workspace number 2
+# assign [class="TelegramDesktop"] workspace number 4
+
+### ── Панель: waybar ──────────────────────────────────────────
+bar {
+    swaybar_command waybar
+}
+
+include /etc/sway/config.d/*
+
+exec /home/helis/.cargo/bin/wayland-pipewire-idle-inhibit

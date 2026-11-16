@@ -1,0 +1,189 @@
+// ~/.config/waybar/config.jsonc
+// Иконки — Nerd Font (JetBrainsMono Nerd Font).
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 4,
+    // Отступы, чтобы панель «плавала» и совпадала по зазорам с окнами sway
+    "margin-top": 3,
+    "margin-left": 3,
+    "margin-right": 3,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/scratchpad"
+    ],
+    "modules-center": [
+        "sway/window"
+    ],
+    "modules-right": [
+        "idle_inhibitor",
+        "pulseaudio",
+        "backlight",
+        "network",
+        "cpu",
+        "memory",
+        "temperature",
+        "disk",
+        "battery",
+        "sway/language",
+        "clock",
+        "tray",
+        "custom/power"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": false,
+        "format": "{name}"
+    },
+
+    "sway/mode": {
+        "format": "\uf11b {}"
+    },
+
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["\uf2d2", "\uf2d2"],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 70,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "\uf269  $1",
+            "(.*) - Google Chrome": "\uf268  $1",
+            "(.*) - Visual Studio Code": "\ue70c  $1"
+        }
+    },
+
+    "sway/language": {
+        "format": "\uf11c {short}",
+        "min-length": 5,
+        "tooltip-format": "{long}",
+        "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "\uf06e",
+            "deactivated": "\uf070"
+        },
+        "tooltip-format-activated": "Экран не гаснет",
+        "tooltip-format-deactivated": "Обычный режим простоя"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf026 mute",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-source": "\uf130",
+        "format-icons": {
+            "headphone": "\uf025",
+            "headset": "\uf025",
+            "default": ["\uf026", "\uf027", "\uf028"]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "tooltip-format": "{desc}\nГромкость: {volume}%"
+    },
+
+    "backlight": {
+        "format": "\uf185 {percent}%",
+        "scroll-step": 5,
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "network": {
+        "interval": 2,
+        "min-length": 30,
+        "format-wifi": "\uf1eb {signalStrength}%  \uf063 {bandwidthDownBytes}  \uf062 {bandwidthUpBytes}",
+        "format-ethernet": "\uf0ac  \uf063 {bandwidthDownBytes}  \uf062 {bandwidthUpBytes}",
+        "format-disconnected": "⚠ нет сети",
+        "tooltip-format-wifi": "{essid}\nIP: {ipaddr}\nСигнал: {signalStrength}%\n\uf063 {bandwidthDownBits}  \uf062 {bandwidthUpBits}",
+        "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}\n\uf063 {bandwidthDownBits}  \uf062 {bandwidthUpBits}",
+        "on-click": "$HOME/.config/waybar/wifi-menu.sh",
+        "on-click-right": "foot -e env LC_ALL=C.UTF-8 TERM=xterm-256color nmtui"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "\uf2db {usage}%",
+        "tooltip": true,
+        "on-click": "foot -e htop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "\uf233 {percentage}%",
+        "tooltip-format": "Занято: {used:0.1f} ГиБ из {total:0.1f} ГиБ\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} ГиБ",
+        "on-click": "foot -e htop"
+    },
+
+    "temperature": {
+        "interval": 5,
+        "critical-threshold": 85,
+        "format": "{icon} {temperatureC}°C",
+        "format-critical": "{icon} {temperatureC}°C",
+        "format-icons": ["\uf2cb", "\uf2c9", "\uf2c7"]
+        // Если показывает не то, найди нужный датчик:
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input"
+    },
+
+    "disk": {
+        "interval": 60,
+        "format": "\uf0a0 {percentage_used}%",
+        "path": "/",
+        "tooltip-format": "{path}: занято {used} из {total}, свободно {free}"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": {
+            "warning": 25,
+            "critical": 10,
+	    "stopUseLaptop": 3
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{timeTo}\nМощность: {power} Вт"
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "\uf017 {0:%H:%M}  \uf073 {0:%d.%m.%y}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#c9d9a8'><b>{}</b></span>",
+                "weeks": "<span color='#6fd3b0'>{}</span>",
+                "weekdays": "<span color='#e6d98a'>{}</span>",
+                "today": "<span color='#e07a7a'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "\uf011",
+        "tooltip": false,
+        "on-click": "swaynag -t warning -m 'Выйти из sway?' -B 'Да, выйти' 'swaymsg exit'"
+    }
+}

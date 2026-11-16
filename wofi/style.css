@@ -1,0 +1,61 @@
+/* ~/.config/wofi/style.css — Linux Mint (зелёная) */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 14px;
+}
+
+window {
+    margin: 0;
+    background-color: #1c211d;
+    border: 2px solid #4f6b3c;
+    border-radius: 10px;
+}
+
+#outer-box {
+    margin: 10px;
+    background-color: transparent;
+}
+
+#input {
+    margin: 0 0 10px 0;
+    padding: 8px 12px;
+    color: #d8e2d6;
+    background-color: #2a312b;
+    border: 2px solid #2a312b;
+    border-radius: 8px;
+    box-shadow: none;
+}
+#input:focus {
+    border: 2px solid #4f6b3c;
+}
+
+#scroll {
+    margin: 0;
+}
+
+#inner-box {
+    background-color: transparent;
+}
+
+#entry {
+    padding: 6px 10px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: #d8e2d6;
+}
+#entry:selected {
+    background-color: #87cf3e;
+}
+#entry:selected #text {
+    color: #1c211d;
+    font-weight: bold;
+}
+
+#img {
+    margin-right: 10px;
+}
+
+#text {
+    color: #d8e2d6;
+}

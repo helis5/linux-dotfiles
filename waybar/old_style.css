@@ -1,0 +1,143 @@
+/* ~/.config/waybar/style.css — Linux Mint (зелёная) */
+
+@define-color base     #1c211d;
+@define-color mantle   #161a17;
+@define-color surface0 #2a312b;
+@define-color surface1 #3a443b;
+@define-color text     #d8e2d6;
+@define-color subtext  #9aa89a;
+@define-color blue     #87cf3e;
+@define-color sapphire #7cc4a8;
+@define-color teal     #6fd3b0;
+@define-color green    #9fd47a;
+@define-color yellow   #e6d98a;
+@define-color peach    #e0a96d;
+@define-color red      #e07a7a;
+@define-color mauve    #a9c4a0;
+@define-color pink     #c9d9a8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    /*background: alpha(@base, 0.92); */
+    background: none;
+    color: @text;
+    /* border: 2px solid @surface0; */
+    border-radius: 8px;
+}
+
+tooltip {
+    background: @base;
+    border: 2px solid #4f6b3c;
+    border-radius: 8px;
+}
+tooltip label {
+    color: @text;
+}
+
+/* ── Воркспейсы ── */
+#workspaces {
+    margin: 4px 4px;
+}
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 2px;
+    color: @subtext;
+    background: transparent;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+#workspaces button:hover {
+    background: @surface0;
+    color: @text;
+}
+#workspaces button.focused {
+    background: @blue;
+    color: @base;
+    font-weight: bold;
+}
+#workspaces button.urgent {
+    background: @red;
+    color: @base;
+}
+
+/* ── Центр ── */
+#window {
+    color: @subtext;
+    padding: 0 12px;
+}
+window#waybar.empty #window {
+    background: transparent;
+}
+
+/* ── Общий стиль модулей ── */
+#mode,
+#scratchpad,
+#idle_inhibitor,
+#pulseaudio,
+#backlight,
+#network,
+#cpu,
+#memory,
+#temperature,
+#disk,
+#battery,
+#language,
+#clock,
+#tray,
+#custom-power {
+    padding: 0 10px;
+    margin: 4px 2px;
+    background: @surface0;
+    border-radius: 6px;
+}
+
+/* ── Цвета по модулям ── */
+#mode           { background: @red;  color: @base; font-weight: bold; }
+#scratchpad     { color: @mauve; }
+#idle_inhibitor { color: @subtext; }
+#idle_inhibitor.activated { color: @base; background: @yellow; }
+
+#pulseaudio       { color: @blue; }
+#pulseaudio.muted { color: @subtext; }
+#backlight        { color: @yellow; }
+#network          { color: @sapphire; }
+#network.disconnected { color: @red; }
+#cpu              { color: @green; }
+#memory           { color: @teal; }
+#temperature      { color: @peach; }
+#temperature.critical { color: @base; background: @red; }
+#disk             { color: @mauve; }
+#language         { color: @pink; }
+#clock            { color: @text; font-weight: bold; }
+
+#battery          { color: @green; }
+#battery.charging,
+#battery.plugged  { color: @teal; }
+#battery.warning:not(.charging) { color: @base; background: @yellow; }
+#battery.critical:not(.charging) {
+    color: @base;
+    background: @red;
+    /* animation: blink 1s steps(2) infinite; */
+}
+#battery.stopUseLaptop:not(.charging) {
+    color: @base;
+    background: @red;
+    animation: blink 1s steps(2) infinite;
+}
+
+#custom-power { color: @red; padding: 0 12px; }
+#custom-power:hover { background: @red; color: @base; }
+
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+@keyframes blink {
+    to { background: @base; color: @red; }
+}
