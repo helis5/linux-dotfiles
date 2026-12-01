@@ -22,7 +22,7 @@ choice=$(printf '%s\n' \
 case "$choice" in
     *Блокировка*)   swaylock -f -c 1c211d ;;
     *Сон*)          systemctl suspend ;;
-    *Перезагрузка*) confirm "Перезагрузить?" && systemctl reboot ;;
+    *Перезагрузка*) confirm "Перезагрузить?" && reboot ;;
     *Выключение*)   confirm "Выключить?"     && systemctl poweroff ;;
     *Выйти*)        confirm "Выйти из sway?" && swaymsg exit ;;
 esac
